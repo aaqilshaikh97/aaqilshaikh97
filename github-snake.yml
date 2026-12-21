@@ -1,10 +1,10 @@
-name: Generate Snake Animation
+
+name: Generate Contribution Snake
 
 on:
   schedule:
-    # Runs once a day at 00:00 UTC
     - cron: "0 0 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -13,22 +13,20 @@ permissions:
   contents: write
 
 jobs:
-  generate-snake:
+  generate:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Generate the snake game from GitHub contribution graph
+      - name: Generate Snake
         uses: Platane/snk@v3
-        id: snake-gif
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?palette=github-dark
-            dist/github-snake-dark.svg?palette=github-dark
-            dist/github-snake-light.svg?palette=github-light
-            dist/github-snake.gif?color_snake=%23ff4fd8&color_dots=%230f172a,%238b5cf6,%2338bdf8,%23ff4fd8,%23ffffff
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push snake output to the "output" branch
-        uses: crazy-max/ghaction-github-pages@v4
+      - name: Push Snake to Output Branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
